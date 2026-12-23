@@ -122,7 +122,14 @@ def static_mesh_stack():
     mesh = assets.get_editor_property("mesh_pipeline")
     anim = assets.get_editor_property("animation_pipeline")
     wanted = [(mesh, "import_static_meshes", True), (mesh, "import_skeletal_meshes", False),
-              (mesh, "combine_static_meshes", True), (anim, "import_animations", False)]
+              (anim, "import_animations", False)]
+    # UE 5.8+ replaced the bool combine_static_meshes with an enum; multi-part
+    # models (cars, ghosts, coffins...) must be merged into one mesh.
+    behavior = getattr(unreal, "InterchangeCombineStaticMeshesBehavior", None)
+    if behavior is not None:
+        wanted.append((mesh, "combine_static_meshes_behavior", behavior.ALL))
+    else:
+        wanted.append((mesh, "combine_static_meshes", True))
     common = None
     try:
         common = assets.get_editor_property("common_meshes_properties")
@@ -182,6 +189,10 @@ def import_models(needed):
 
 
 def import_one(kit, model, stack):
+    # Leftover loose parts from an earlier failed import of this model.
+    leftover = f"{KIT_DEST[kit]}/{model}"
+    if EAL.does_directory_exist(leftover):
+        EAL.delete_directory(leftover)
     task = unreal.AssetImportTask()
     task.set_editor_property("filename", f"{SOURCE_ROOT}/{KIT_SOURCE[kit]}/{model}.glb")
     task.set_editor_property("destination_path", KIT_DEST[kit])
@@ -474,6 +485,30 @@ def lights_and_atmosphere(P, layout):
         try_set(c, "source_radius", 8.0)
 
 
+def navmesh_data(P):
+    """Make sure the level has a RecastNavMesh, set to build itself when play starts.
+
+    Saving the level right after "RebuildNavigation" can leave it with no navmesh
+    data at all (AI MoveTo then does nothing). With Dynamic runtime generation the
+    navmesh is generated at Play even if Build > Build Paths was never run.
+    """
+    sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    existing = [a for a in sub.get_all_level_actors() if isinstance(a, unreal.RecastNavMesh)]
+    if existing:
+        nav = existing[0]
+        log(f"Using existing {nav.get_actor_label()}")
+    else:
+        nav = P.spawn_class(unreal.RecastNavMesh, 0, 0, 0, folder="Suburb/Gameplay")
+        if nav is None:
+            warn("could not create a RecastNavMesh; use Build > Build Paths")
+            return
+        nav.set_actor_label("RecastNavMesh-Default")
+        log("Created RecastNavMesh-Default")
+    gen = getattr(unreal, "RuntimeGenerationType", None)
+    if gen is not None:
+        try_set(nav, "runtime_generation", gen.DYNAMIC)
+
+
 def gameplay(P, layout, axes):
     sp = layout["spots"]
     size = layout["bounds"]["size"]
@@ -486,6 +521,7 @@ def gameplay(P, layout, axes):
     if extent.x < size * 100 / 4:
         warn("NavMeshBoundsVolume has no usable brush; scale 'NavMeshBoundsVolume' in Suburb/Gameplay "
              f"to cover the map ({size:.0f} m square), then Build > Build Paths.")
+    navmesh_data(P)
     goal = sp["goal"]
     trig = P.spawn_class(unreal.TriggerBox, goal["x"], goal["z"], 1.5, folder="Suburb/Gameplay")
     trig.set_actor_scale3d(unreal.Vector(5.0, 5.0, 3.0))   # TriggerBox is 64 uu; ~3.2 m x 3.2 m x 1.9 m
