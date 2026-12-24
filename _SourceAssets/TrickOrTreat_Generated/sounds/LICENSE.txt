@@ -1,0 +1,2 @@
+SFX_DoorCreak: cut from "Creaky door hinge (spooky)", https://opengameart.org/content/creaky-door-hinge-spooky - CC0 1.0 (public domain)
+SFX_Knock, SFX_DoorSlam, SFX_Candy: generated for this project.
