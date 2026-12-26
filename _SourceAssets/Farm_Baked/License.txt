@@ -1,0 +1,4 @@
+Models for the haunted farm map, adapted (scaled, recoloured, combined) from CC0 1.0 packs
+by Quaternius (quaternius.com), Kenney (kenney.nl) and Kay Lousberg (kaylousberg.com).
+https://creativecommons.org/publicdomain/zero/1.0/
+The source of every file is listed in FarmBuild/FARM_MAP.md.
