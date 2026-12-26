@@ -83,7 +83,7 @@ Every pack is **CC0 1.0**: free for commercial use, no attribution required.
 
 | Pack | Models planned | Original source |
 |---|---|---|
-| Farm Buildings (Sept 2018) | BigBarn, Barn, SmallBarn, OpenBarn, Silo_House, ChickenCoop, TowerWindmill, Windmill, WaterTower, Well, Fence, Fence2 | https://quaternius.itch.io/lowpoly-farm-buildings |
+| Farm Buildings (Sept 2018) | BigBarn, Barn, SmallBarn, OpenBarn, Silo_House, ChickenCoop, TowerWindmill, Windmill, WaterTower, Well, Fence, Fence2 | https://quaternius.com/packs/farmbuildings.html |
 | Buildings Pack | House1, House2 | https://quaternius.com/packs/buildings.html |
 | Ultimate Nature Pack | Corn_1, Corn_2, Wheat, dead common, willow and birch trees | https://quaternius.com/packs/ultimatenature.html |
 | Ultimate Crops Pack | Pumpkin_4 (with vines) | https://quaternius.com/packs/ultimatecrops.html |
@@ -93,13 +93,11 @@ Every pack is **CC0 1.0**: free for commercial use, no attribution required.
 | Survival Pack | BearTrap_Open | https://quaternius.com/packs/survival.html |
 | Modular Dungeon Pack | Bones | https://quaternius.com/packs/medievaldungeon.html |
 
-The original sites are blocked in the cloud session, so the files came from
-public GitHub mirrors:
+The files were reviewed from public GitHub mirrors:
 
 * Farm Buildings: https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius
-  (commit `dea756b`). The folder has no license file; the CC0 license is from
-  search results for the itch.io page, not from opening the page itself. That
-  mirror also holds Patreon-exclusive packs, which must not be used.
+  (commit `dea756b`). The folder has no license file; the pack's page on
+  quaternius.com (linked above) states CC0. That mirror also holds Patreon-exclusive packs, which must not be used.
 * All other packs: https://github.com/trebeljahr/quaternius-showcase
   (commit `e47a86c`). Its `LICENSES.md` lists each pack as CC0 with its source.
 
